@@ -1,0 +1,20 @@
+[Unit]
+Description=AlorAir dehumidifier to Home Assistant MQTT bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=alorair
+WorkingDirectory=/opt/alorair-bridge
+EnvironmentFile=/etc/alorair-bridge.env
+ExecStart=/opt/alorair-bridge/.venv/bin/python -u alorair_bridge.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

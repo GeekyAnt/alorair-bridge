@@ -1,0 +1,12 @@
+# Alternative to the systemd install. Not tested by the author.
+services:
+  alorair-bridge:
+    build: .
+    container_name: alorair-bridge
+    restart: unless-stopped
+    ports:
+      - "6200:6200"
+    # Copy deploy/alorair-bridge.env.example to alorair-bridge.env next to
+    # this file and fill it in. *.env files are git-ignored.
+    env_file:
+      - alorair-bridge.env
